@@ -1,0 +1,136 @@
+@use "breakpoints" as bp;
+
+// Sticky title
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--header-height);
+  padding: var(--header-top) 0 var(--header-bottom);
+  background: var(--bg);
+  border-bottom: 2px dotted var(--dots);
+
+  @media (max-height: 480px) {
+    position: relative;
+  }
+
+  &__title {
+    color: var(--heading);
+    font-size: var(--title-size);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+
+    span {
+      color: var(--accent);
+    }
+  }
+
+  &__motif {
+    position: absolute;
+    top: calc(var(--header-top) + 4px);
+    right: 0;
+    width: clamp(56px, 10vw, 124px);
+    height: auto;
+  }
+}
+
+// One year
+.year {
+  padding: 20px 0 32px;
+  border-top: 2px dotted var(--dots);
+
+  .header + & {
+    border-top: 0;
+  }
+
+  @media (min-width: bp.$large) {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  &__number {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: var(--year-color);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 12px;
+      height: 7.5px;
+      background: currentColor;
+      -webkit-mask: url("../images/leaf.svg") center / contain no-repeat;
+      mask: url("../images/leaf.svg") center / contain no-repeat;
+    }
+
+    @media (min-width: bp.$large) {
+      position: sticky;
+      top: calc(var(--header-height) + 20px);
+      align-self: start;
+      margin-bottom: 0;
+    }
+  }
+
+  @each $name in "pink", "violet", "olive", "blue" {
+    &--#{$name} {
+      --year-color: var(--#{$name});
+    }
+  }
+}
+
+// One piece of work
+.work {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 0;
+
+    @media (min-width: bp.$large) {
+      padding-top: 0;
+    }
+  }
+
+  @media (min-width: bp.$small) {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 190px);
+    column-gap: 32px;
+  }
+
+  &__title {
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  &__client {
+    font-size: var(--text-small);
+
+    @media (min-width: bp.$small) {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      padding-top: 2px;
+    }
+  }
+
+  &__text {
+    max-width: 44em;
+    margin-top: 2px;
+    color: var(--soft);
+
+    a {
+      color: var(--ink);
+      white-space: nowrap;
+    }
+  }
+}

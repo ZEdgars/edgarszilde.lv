@@ -1,0 +1,75 @@
+@use "breakpoints" as bp;
+
+.profile {
+  padding-top: clamp(20px, 4.5vw, 40px);
+
+  @media (min-width: bp.$medium) {
+    align-self: start;
+    padding: 40px 0 16px;
+  }
+
+  // Stays in view while the archive scrolls, if the window is tall enough to show all of it
+  @media (min-width: bp.$medium) and (min-height: 720px) {
+    position: sticky;
+    top: 0;
+  }
+
+  &__photo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+  }
+
+  &__name {
+    margin-top: 16px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  &__role {
+    color: var(--soft);
+    font-size: var(--text-small);
+  }
+
+  &__bio {
+    max-width: 34em;
+    margin-top: 14px;
+
+    & + & {
+      margin-top: 10px;
+      color: var(--soft);
+    }
+  }
+
+  &__label {
+    margin-top: 14px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin-top: 2px;
+    font-size: var(--text-small);
+
+    a {
+      display: inline-block;
+      padding: 5px 0;
+    }
+
+    @media (min-width: bp.$medium) {
+      flex-direction: column;
+      align-items: flex-start;
+
+      a {
+        padding: 2px 0;
+      }
+    }
+  }
+}

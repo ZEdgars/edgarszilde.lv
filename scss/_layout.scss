@@ -1,0 +1,47 @@
+@use "breakpoints" as bp;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 clamp(20px, 4.5vw, 72px);
+
+  @media (min-width: bp.$medium) {
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 88px);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 22px 0 40px;
+  border-top: 2px dotted var(--dots);
+  color: var(--soft);
+  font-size: var(--text-small);
+
+  &__links {
+    display: flex;
+    gap: 16px;
+  }
+
+  // Looks like the links next to it
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline 1px var(--dots);
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}

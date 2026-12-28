@@ -1,0 +1,53 @@
+// Plain text pages: privacy.html and 404.html
+.document {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: 40px 20px 0;
+
+  main {
+    flex: 1;
+    padding-bottom: 56px;
+  }
+
+  &__back {
+    align-self: flex-start;
+    padding: 5px 0;
+    font-size: var(--text-small);
+  }
+
+  &__title {
+    margin-top: 28px;
+    color: var(--heading);
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+
+    span {
+      display: block;
+      color: var(--accent);
+    }
+  }
+
+  h2 {
+    margin-top: 28px;
+    font-size: var(--text-title);
+    font-weight: 600;
+  }
+
+  h2 + p {
+    margin-top: 6px;
+  }
+
+  p + p {
+    margin-top: 10px;
+  }
+
+  &__title + p {
+    margin-top: 16px;
+  }
+}

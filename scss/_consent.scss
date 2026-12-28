@@ -1,0 +1,40 @@
+// Cookie banner, created by assets/js/analytics.js
+.consent {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 2;
+  width: min(380px, 100% - 32px);
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+
+  &:focus {
+    outline: none;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  // Both choices look the same on purpose: declining must be as easy as accepting
+  &__button {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #fff;
+    }
+  }
+}
