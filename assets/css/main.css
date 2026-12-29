@@ -32,15 +32,16 @@
   --text-small: 0.8125rem;
   --text-title: 0.9375rem;
   --title-size: 1.5rem;
+  --title-leading: 1.14;
   --header-top: 16px;
-  --header-bottom: 14px;
-  --header-height: calc(var(--header-top) + 2 * var(--title-size) + var(--header-bottom) + 2px);
+  --header-bottom: 18px;
+  --header-height: calc(var(--header-top) + 2 * var(--title-size) * var(--title-leading) + var(--header-bottom) + 2px);
 }
 @media (min-width: 760px) {
   :root {
     --title-size: clamp(2rem, 3.4vw, 2.75rem);
     --header-top: 40px;
-    --header-bottom: 28px;
+    --header-bottom: 36px;
   }
 }
 
@@ -232,8 +233,8 @@ a:hover {
   color: var(--heading);
   font-size: var(--title-size);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  line-height: var(--title-leading);
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 .header__title span {
@@ -248,7 +249,7 @@ a:hover {
 }
 
 .year {
-  padding: 20px 0 32px;
+  padding: 32px 0 56px;
   border-top: 2px dotted var(--dots);
 }
 .header + .year {
@@ -264,7 +265,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   color: var(--year-color);
   font-size: 1rem;
   font-weight: 600;
@@ -284,7 +285,7 @@ a:hover {
 @media (min-width: 1024px) {
   .year__number {
     position: sticky;
-    top: calc(var(--header-height) + 20px);
+    top: calc(var(--header-height) + 32px);
     align-self: start;
     margin-bottom: 0;
   }
@@ -303,7 +304,7 @@ a:hover {
 }
 
 .work {
-  padding: 11px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
 }
 .work:first-child {
@@ -339,7 +340,7 @@ a:hover {
 }
 .work__text {
   max-width: 44em;
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--soft);
 }
 .work__text a {

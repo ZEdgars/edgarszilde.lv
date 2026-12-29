@@ -26,13 +26,14 @@
 
   // Sticky header. Its height is worked out here because the years stick right below it.
   --title-size: 1.5rem;
+  --title-leading: 1.14;
   --header-top: 16px;
-  --header-bottom: 14px;
-  --header-height: calc(var(--header-top) + 2 * var(--title-size) + var(--header-bottom) + 2px);
+  --header-bottom: 18px;
+  --header-height: calc(var(--header-top) + 2 * var(--title-size) * var(--title-leading) + var(--header-bottom) + 2px);
 
   @media (min-width: bp.$medium) {
     --title-size: clamp(2rem, 3.4vw, 2.75rem);
     --header-top: 40px;
-    --header-bottom: 28px;
+    --header-bottom: 36px;
   }
 }

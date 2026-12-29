@@ -1,8 +1,8 @@
 // Google Analytics 4 with consent.
 // Nothing is requested from Google until the visitor presses "Accept".
-// Until GA_ID is filled in, there is no banner and no analytics.
+// If GA_ID is left empty, there is no banner and no analytics.
 (() => {
-  const GA_ID = ""; // Measurement ID from Google Analytics, for example "G-AB12CD34EF"
+  const GA_ID = "G-KMJW1VSF7N"; // Measurement ID from Google Analytics
 
   const STORAGE_KEY = "analytics-consent";
   const SIX_MONTHS = 60 * 60 * 24 * 180; // seconds

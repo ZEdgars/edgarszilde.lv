@@ -18,8 +18,8 @@
     color: var(--heading);
     font-size: var(--title-size);
     font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.035em;
+    line-height: var(--title-leading);
+    letter-spacing: -0.025em;
     white-space: nowrap;
 
     span {
@@ -38,7 +38,7 @@
 
 // One year
 .year {
-  padding: 20px 0 32px;
+  padding: 32px 0 56px;
   border-top: 2px dotted var(--dots);
 
   .header + & {
@@ -54,7 +54,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     color: var(--year-color);
     font-size: 1rem;
     font-weight: 600;
@@ -74,7 +74,7 @@
 
     @media (min-width: bp.$large) {
       position: sticky;
-      top: calc(var(--header-height) + 20px);
+      top: calc(var(--header-height) + 32px);
       align-self: start;
       margin-bottom: 0;
     }
@@ -89,7 +89,7 @@
 
 // One piece of work
 .work {
-  padding: 11px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
 
   &:first-child {
@@ -125,7 +125,7 @@
 
   &__text {
     max-width: 44em;
-    margin-top: 2px;
+    margin-top: 4px;
     color: var(--soft);
 
     a {

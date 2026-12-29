@@ -2,10 +2,6 @@
 
 Vienas lapas darbu arhīvs. Statisks HTML, ar Google Analytics tikai pēc apmeklētāja piekrišanas.
 
-## Pirms publicēšanas
-
-Failā `assets/js/analytics.js` ieraksti Google Analytics Measurement ID rindā `const GA_ID = "";`. Kamēr tas ir tukšs, analītika un piekrišanas josla ir izslēgtas.
-
 ## Struktūra
 
 ```
@@ -44,6 +40,7 @@ Mapes saturu ieliec vietnes saknē. `node_modules/` nav jāpublicē.
 
 ## Google Analytics iestatījumi
 
+- Measurement ID ir `assets/js/analytics.js` rindā `const GA_ID`. Ja to iztukšo, analītika un piekrišanas josla izslēdzas.
 - Admin > Data collection and modification > Data retention: 2 vai 14 mēneši (privātuma politikā rakstīts "ne ilgāk kā 14").
 - Google signals atstāj izslēgtu.
 - Ja mainās tas, ko vāc, papildini `privacy.html`.
