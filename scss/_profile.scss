@@ -1,6 +1,31 @@
 @use "breakpoints" as bp;
 
+// Language switch, to the right of the portrait
+.lang {
+  position: absolute;
+  top: clamp(20px, 4.5vw, 40px);
+  right: 0;
+  color: var(--soft);
+  font-size: var(--text-small);
+
+  a,
+  span {
+    display: inline-block;
+    padding: 3px 2px;
+  }
+
+  [aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (min-width: bp.$medium) {
+    top: 40px;
+  }
+}
+
 .profile {
+  position: relative;
   padding-top: clamp(20px, 4.5vw, 40px);
 
   @media (min-width: bp.$medium) {
@@ -14,6 +39,10 @@
     --profile-height: 833px;
     position: sticky;
     top: min(0px, 100vh - var(--profile-height));
+
+    &:lang(lv) {
+      --profile-height: 854px;
+    }
   }
 
   &__photo {

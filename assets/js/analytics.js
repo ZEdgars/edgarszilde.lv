@@ -7,7 +7,28 @@
   const STORAGE_KEY = "analytics-consent";
   const SIX_MONTHS = 60 * 60 * 24 * 180; // seconds
 
+  const TEXT = {
+    en: {
+      label: "Cookies",
+      message: "I use Google Analytics to see how this site is used. It only runs if you accept.",
+      policy: "Privacy policy",
+      policyUrl: "/privacy.html",
+      accept: "Accept",
+      decline: "Decline",
+    },
+    lv: {
+      label: "Sīkdatnes",
+      message: "Izmantoju Google Analytics, lai redzētu, kā šo lapu lieto. Tas darbojas tikai, ja piekrīti.",
+      policy: "Privātuma politika",
+      policyUrl: "/lv/privacy.html",
+      accept: "Piekrist",
+      decline: "Noraidīt",
+    },
+  };
+
   if (!GA_ID) return;
+
+  const text = TEXT[document.documentElement.lang] || TEXT.en;
 
   const settingsButton = document.querySelector("[data-cookie-settings]");
   let banner = null;
@@ -89,13 +110,13 @@
     if (banner) return;
     banner = document.createElement("section");
     banner.className = "consent";
-    banner.setAttribute("aria-label", "Cookies");
+    banner.setAttribute("aria-label", text.label);
     banner.tabIndex = -1;
     banner.innerHTML = `
-      <p>I use Google Analytics to see how this site is used. It only runs if you accept. <a href="/privacy.html">Privacy policy</a></p>
+      <p>${text.message} <a href="${text.policyUrl}">${text.policy}</a></p>
       <div class="consent__actions">
-        <button class="consent__button" type="button" value="accepted">Accept</button>
-        <button class="consent__button" type="button" value="declined">Decline</button>
+        <button class="consent__button" type="button" value="accepted">${text.accept}</button>
+        <button class="consent__button" type="button" value="declined">${text.decline}</button>
       </div>`;
     banner.addEventListener("click", (event) => {
       const button = event.target.closest("button");
