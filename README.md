@@ -25,7 +25,10 @@ Failā `index.html` atrodi vajadzīgo gadu un nokopē vienu bloku:
 ```html
 <li class="work">
   <h3 class="work__title">Nosaukums</h3>
-  <p class="work__client">Klients</p>
+  <div class="work__meta">
+    <p class="work__client">Klients</p>
+    <p class="work__tags">SD, UX, UI</p>
+  </div>
   <p class="work__text">Apraksts.</p>
 </li>
 ```

@@ -8,10 +8,12 @@
     padding: 40px 0 16px;
   }
 
-  // Stays in view while the archive scrolls, if the window is tall enough to show all of it
-  @media (min-width: bp.$medium) and (min-height: 720px) {
+  // Stays in view while the archive scrolls. In a window lower than the column
+  // it first scrolls until its end is visible. Update the height if the content changes.
+  @media (min-width: bp.$medium) {
+    --profile-height: 833px;
     position: sticky;
-    top: 0;
+    top: min(0px, 100vh - var(--profile-height));
   }
 
   &__photo {
@@ -70,6 +72,32 @@
       a {
         padding: 2px 0;
       }
+    }
+  }
+
+  // Explains the discipline abbreviations
+  &__terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin-top: 4px;
+    font-size: var(--text-small);
+
+    div {
+      display: flex;
+      gap: 8px;
+    }
+
+    dt {
+      min-width: 20px;
+    }
+
+    dd {
+      color: var(--soft);
+    }
+
+    @media (min-width: bp.$medium) {
+      flex-direction: column;
     }
   }
 }
